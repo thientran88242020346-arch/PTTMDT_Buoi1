@@ -3,38 +3,106 @@
 <head>
     <meta charset="UTF-8">
     <title>The Bat Family</title>
-    <link rel="stylesheet" href="styles/main.css">
-</head>
-<body>
-    <div id="root">
-        <h1 id="site-header"><span>The Bat family<span></h1>
-        <ul class="superheroes">
-            <li>
-                <strong class="hero-header">Batman</strong>
-                <img src="imgs/superhero-1.jpg" alt="">
-                <a href="https://en.wikipedia.org/wiki/Batman">Read more</a>
-            </li>
-            <li>
-                <strong class="hero-header">Batwing</strong>
-                <img src="imgs/superhero-2.jpg" alt="">
-                <a href="https://en.wikipedia.org/wiki/Batwing_(DC_Comics)">Read more</a>
-            </li>
-            <li>
-                <strong class="hero-header">Batgirl</strong>
-                <img src="imgs/superhero-3.jpg" alt="">
-                <a href="https://en.wikipedia.org/wiki/Batgirl">Read more</a>
-            </li>
-            <li>
-                <strong class="hero-header">Nightwing</strong>
-                <img src="imgs/superhero-4.jpg" alt="">
-                <a href="https://en.wikipedia.org/wiki/Nightwing">Read more</a>
-            </li>
-            <li>
-                <strong class="hero-header">Red Robin</strong>
-                <img src="imgs/superhero-5.jpg" alt="">
-                <a href="https://en.wikipedia.org/wiki/Red_Robin_(comics)">Read more</a>
-            </li>
-        </ul>
-    </div>
-</body>
-</html>
+    <!-- Câu 3: Nhúng thư viện Animate.css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 20px 0;
+            background-color: #f5f5f5;
+            font-family: Georgia, "Times New Roman", serif;
+        }
+
+        /* i. Khung chứa lớn */
+        #root {
+            width: 1024px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        /* ii. site-header */
+        #site-header {
+            text-align: center;
+            margin: 0 auto 30px auto;
+            padding: 35px 20px;
+            background: #222222 url("imgs/logo.png") no-repeat center center;
+            background-size: contain;
+            color: #ffffff;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.9);
+            border-radius: 12px;
+        }
+
+        .superheroes {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        /* iii. li trong superheroes */
+        .superheroes li {
+            width: 280px;
+            display: inline-block;
+            vertical-align: top;
+            position: relative;
+            margin: 10px;
+            transition: width 0.3s ease;
+        }
+
+        /* Tên siêu anh hùng nằm đè phía trên ảnh */
+        .hero-header {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 12px 0;
+            font-size: 1.4em;
+            color: rgba(255, 255, 255, 0.75);
+            background-color: rgba(0, 0, 0, 0.45);
+            border-radius: 15px 15px 0 0;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        /* iv. Hình trong superheroes */
+        .superheroes img {
+            border: 2px solid #cccccc;
+            border-radius: 15px;
+            max-width: 100%;
+            width: 100%;
+            display: block;
+        }
+
+        /* v. Thẻ a trong superheroes (mặc định ẩn) */
+        .superheroes a {
+            display: none;
+            width: 100%;
+            color: #ffffff;
+            text-decoration: none;
+            background-color: #666666;
+            padding: 10px 0;
+            margin-top: 6px;
+            border-radius: 6px;
+            font-size: 1.1em;
+        }
+
+        /* vi. Hiệu ứng Hover */
+        /* 2. Tăng chiều rộng của thẻ li khi rê chuột */
+        .superheroes li:hover {
+            width: 315px;
+        }
+
+        .superheroes li:hover .hero-header {
+            background-color: rgba(0, 0, 0, 0.75);
+            color: #ffffff;
+        }
+
+        /* 1. Hiển thị Read more kèm gạch chân khi rê chuột */
+        .superheroes li:hover a {
+            display: block;
+            text-decoration: underline;
+        }
+    </style
