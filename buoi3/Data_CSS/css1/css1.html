@@ -4,7 +4,6 @@
 <head>
     <meta charset="UTF-8">
     <title>Heroes of JavaScript and HTML</title>
-    <!-- Câu 2: Nhúng thư viện icon Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
     <style>
         * {
@@ -18,7 +17,6 @@
             font-family: "Times New Roman", Times, serif;
         }
 
-        /* i. Khung chứa lớn */
         #root {
             width: 960px;
             margin: 0 auto;
@@ -27,14 +25,12 @@
             padding: 25px 30px 30px 30px;
         }
 
-        /* ii. Header */
         .header {
             font-size: 2em;
             text-align: center;
             margin: 0 0 20px 0;
         }
 
-        /* iii. Description chính phía trên */
         #root > .description {
             margin: 0 auto 30px auto;
             background-color: #777777;
@@ -57,7 +53,6 @@
             font-size: 0;
         }
 
-        /* iv. Hero-item */
         .hero-item {
             width: 24%;
             margin: 0 0.5%;
@@ -67,38 +62,35 @@
             position: relative;
         }
 
-        /* v. H2 trong Hero-item */
         .hero-item h2 {
             font-size: 1.15em;
             text-align: center;
             margin: 0 0 15px 0;
         }
 
-        /* vi. Description trong Hero-item */
         .hero-item .description {
             position: relative;
             z-index: 2;
             margin: 0;
             font-size: 0.92em;
             background-color: rgba(110, 110, 110, 0.85);
-            height: 146px;
+            height: 148px;
             text-align: justify;
             padding: 10px 14px;
             border: 2px solid #ffffff;
             line-height: 1.35;
         }
 
-        /* vii. Hình trong Hero-item */
         .hero-item img {
             position: relative;
             z-index: 1;
             top: 0;
-            width: 100%;
+            width: 200px;
             height: 200px;
             object-fit: cover;
             border-radius: 20px;
             display: block;
-            margin: 12px auto 0 auto;
+            margin: 14px auto 0 auto;
         }
     </style>
 </head>
@@ -124,7 +116,7 @@
                         Being the ultra masters of JavaScript, the order of the <strong>Front-enders</strong> is known to
                         create user interfaces, that fill the users with absolute pleasure
                     </p>
-                    <img class="animated infinite bounce delay-2s" src="imgs/fe.png" alt="">
+                    <img src="imgs/fe.png" alt="Front-end Developer">
                 </li>
                 <li class="hero-item">
                     <h2><i class="fas fa-mobile-alt"></i> Mobile Developer</h2>
@@ -132,21 +124,21 @@
                         The movement of the <strong>Mobile developers</strong> is brand new, yet in their short time they
                         already manage to amaze the peoples of the worlds and beyond with create applications.
                     </p>
-                    <img src="imgs/mobile.jpg" alt="">
+                    <img src="imgs/mobile.jpg" alt="Mobile Developer">
                 </li>
                 <li class="hero-item">
                     <h2><i class="fas fa-globe"></i> Web Developer</h2>
                     <p class="description">
                         The sect of the <strong>Web developers</strong> is the oldest there is. They prefer the old ways and rarely move to modern stuff. The Old Religion gives them power of small gods.
                     </p>
-                    <img src="imgs/web.jpg" alt="">
+                    <img src="imgs/web.jpg" alt="Web Developer">
                 </li>
                 <li class="hero-item">
                     <h2><i class="fas fa-bug"></i> QA Engineer</h2>
                     <p class="description">
                         The <strong>QAs</strong> are the desiders of fates! They always have the final word, and all gods and mortals are bound to obey them.
                     </p>
-                    <img src="imgs/qa.jpg" alt="">
+                    <img src="imgs/qa.jpg" alt="QA Engineer">
                 </li>
             </ul>
         </div>
