@@ -1,11 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
-    <title>Heroes of JavaScript and HTML</title>
-    <!-- Câu 2: Nhúng thư viện icon Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <title>The Bat Family</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
     <style>
         * {
             box-sizing: border-box;
@@ -13,144 +11,124 @@
 
         body {
             margin: 0;
-            padding: 0;
-            background-color: #cccccc;
-            font-family: "Times New Roman", Times, serif;
+            padding: 20px 0;
+            background-color: #f5f5f5;
+            font-family: Georgia, "Times New Roman", serif;
         }
 
-        /* i. Khung chứa lớn */
         #root {
-            width: 960px;
+            width: 1024px;
             margin: 0 auto;
-            font-size: 16px;
-            background-color: #cccccc;
-            padding: 25px 30px 20px 30px;
-        }
-
-        /* ii. Header */
-        .header {
-            font-size: 2em;
             text-align: center;
-            margin: 0 0 20px 0;
         }
 
-        /* iii. Description chính phía trên */
-        #root > .description {
+        #site-header {
+            text-align: center;
             margin: 0 auto 30px auto;
-            background-color: #777777;
-            padding: 20px 45px;
-            border: 2px solid #ffffff;
-            border-radius: 15px;
-            line-height: 1.4;
+            padding: 35px 20px;
+            background: #222222 url("imgs/logo.png") no-repeat center center;
+            background-size: contain;
+            color: #ffffff;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.9);
+            border-radius: 12px;
         }
 
-        .remark {
-            text-align: center;
-            margin-bottom: 25px;
-            font-size: 1.05em;
-        }
-
-        .heroes-list {
+        .superheroes {
             list-style: none;
             padding: 0;
             margin: 0;
-            font-size: 0;
         }
 
-        /* iv. Hero-item */
-        .hero-item {
-            width: 24%;
-            margin: 0 0.5%;
+        .superheroes li {
+            width: 280px;
             display: inline-block;
             vertical-align: top;
-            font-size: 16px;
             position: relative;
+            margin: 10px;
+            transition: width 0.3s ease;
         }
 
-        /* v. H2 trong Hero-item */
-        .hero-item h2 {
-            font-size: 1.15em;
-            text-align: center;
-            margin: 0 0 15px 0;
+        .hero-header {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 12px 0;
+            font-size: 1.4em;
+            color: rgba(255, 255, 255, 0.75);
+            background-color: rgba(0, 0, 0, 0.45);
+            border-radius: 15px 15px 0 0;
+            transition: background-color 0.3s ease, color 0.3s ease;
         }
 
-        /* vi. Description trong Hero-item */
-        .hero-item .description {
-            position: relative;
-            z-index: 2;
-            margin: 0;
-            font-size: 0.92em;
-            background-color: rgba(110, 110, 110, 0.8);
-            height: 175px;
-            text-align: justify;
-            padding: 12px 14px;
-            border: 2px solid #ffffff;
-            line-height: 1.35;
-        }
-
-        /* vii. Hình trong Hero-item */
-        .hero-item img {
-            position: relative;
-            z-index: 1;
-            top: -30px;
-            width: 200px;
-            height: 200px;
-            object-fit: cover;
-            border-radius: 20px;
+        .superheroes img {
+            border: 2px solid #cccccc;
+            border-radius: 15px;
+            max-width: 100%;
+            width: 100%;
             display: block;
-            margin: 0 auto -10px auto;
+        }
+
+        .superheroes a {
+            display: none;
+            width: 100%;
+            color: #ffffff;
+            text-decoration: none;
+            background-color: #666666;
+            padding: 10px 0;
+            margin-top: 6px;
+            border-radius: 6px;
+            font-size: 1.1em;
+        }
+
+        .superheroes li:hover {
+            width: 315px;
+        }
+
+        .superheroes li:hover .hero-header {
+            background-color: rgba(0, 0, 0, 0.75);
+            color: #ffffff;
+        }
+
+        .superheroes li:hover a {
+            display: block;
+            text-decoration: underline;
         }
     </style>
 </head>
-
 <body>
     <div id="root">
-        <h1 class="header">
-            <i class="fas fa-address-card"></i>
-            Heroes of JavaScript and HTML
+        <h1 id="site-header" class="animate__animated animate__fadeInDown">
+            <span>The Bat family</span>
         </h1>
-
-        <p class="description">
-            <i class="fab fa-android"></i>
-            <strong>Heroes of JavaScript and HTML</strong> is a "Heroes of Might and Magic"-like game, but for code nerds.
-            Each hero has its unique coding abilities and based on them he can develop software applications.
-        </p>
-        <div class="container">
-            <p class="remark">Currently the game has only four hero types:</p>
-            <ul class="heroes-list">
-                <li class="hero-item">
-                    <h2><i class="fas fa-code"></i> Front-end Developer</h2>
-                    <p class="description">
-                        Being the ultra masters of JavaScript, the order of the <strong>Front-enders</strong> is known to
-                        create user interfaces, that fill the users with absolute pleasure
-                    </p>
-                    <img class="animated infinite bounce delay-2s" src="imgs/fe.png" alt="">
-                </li>
-                <li class="hero-item">
-                    <h2><i class="fas fa-mobile-alt"></i> Mobile Developer</h2>
-                    <p class="description">
-                        The movement of the <strong>Mobile developers</strong> is brand new, yet in their short time they
-                        already manage to amaze the peoples of the worlds and beyond with create applications.
-                    </p>
-                    <img src="imgs/mobile.jpg" alt="">
-                </li>
-                <li class="hero-item">
-                    <h2><i class="fas fa-globe"></i> Web Developer</h2>
-                    <p class="description">
-                        The sect of the <strong>Web developers</strong> is the oldest there is. They prefer the old ways and rarely move to modern stuff. The Old Religion gives them power of small gods.
-                    </p>
-                    <img src="imgs/web.jpg" alt="">
-                </li>
-                <li class="hero-item">
-                    <h2><i class="fas fa-bug"></i> QA Engineer</h2>
-                    <p class="description">
-                        The <strong>QAs</strong> are the desiders of fates! They always have the final word, and all gods and mortals are bound to obey them.
-                    </p>
-                    <img src="imgs/qa.jpg" alt="">
-                </li>
-            </ul>
-        </div>
+        <ul class="superheroes">
+            <li class="animate__animated animate__zoomIn">
+                <strong class="hero-header">Batman</strong>
+                <img src="imgs/superhero-1.jpg" alt="Batman">
+                <a href="https://en.wikipedia.org/wiki/Batman" target="_blank">Read more</a>
+            </li>
+            <li class="animate__animated animate__zoomIn animate__delay-1s">
+                <strong class="hero-header">Batwing</strong>
+                <img src="imgs/superhero-2.jpg" alt="Batwing">
+                <a href="https://en.wikipedia.org/wiki/Batwing_(DC_Comics)" target="_blank">Read more</a>
+            </li>
+            <li class="animate__animated animate__zoomIn animate__delay-1s">
+                <strong class="hero-header">Batgirl</strong>
+                <img src="imgs/superhero-3.jpg" alt="Batgirl">
+                <a href="https://en.wikipedia.org/wiki/Batgirl" target="_blank">Read more</a>
+            </li>
+            <li class="animate__animated animate__fadeInUp animate__delay-2s">
+                <strong class="hero-header">Nightwing</strong>
+                <img src="imgs/superhero-4.jpg" alt="Nightwing">
+                <a href="https://en.wikipedia.org/wiki/Nightwing" target="_blank">Read more</a>
+            </li>
+            <li class="animate__animated animate__fadeInUp animate__delay-2s">
+                <strong class="hero-header">Red Robin</strong>
+                <img src="imgs/superhero-5.jpg" alt="Red Robin">
+                <a href="https://en.wikipedia.org/wiki/Red_Robin_(comics)" target="_blank">Read more</a>
+            </li>
+        </ul>
     </div>
 </body>
-
 </html>
