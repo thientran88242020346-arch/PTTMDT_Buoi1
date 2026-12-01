@@ -2,15 +2,16 @@
 <html lang="vi">
 <head>
   <meta charset="utf-8">
-  <title>Bài tập 1</title>
+  <title>Bài tập 1 - CSS</title>
   <style>
     body {
       margin: 0;
-      padding: 30px;
-      background-image: url("https://bit.ueh.edu.vn/wp-content/uploads/2017/06/BIT_logo.png");
-      background-size: 30px 30px;
+      padding: 20px;
+      background-image: url("../ueh-logo.jpg");
+      background-size: 30px;
       background-repeat: repeat;
       background-attachment: fixed;
+      min-height: 120vh; /* Đủ chiều cao để cuộn kiểm tra nền cố định */
     }
 
     .ueh {
@@ -30,24 +31,30 @@
       background-color: gray;
       font-size: 15px;
       opacity: 0.5;
-      padding: 8px 12px;
+      padding: 6px 12px;
     }
 
     .bit-ueh {
-      display: inline-block;
-      font-size: 40px;
-      font-weight: 900;
-      color: #005f73;
-      text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
-      background: rgba(255, 255, 255, 0.85);
-      padding: 8px 18px;
-      border-radius: 8px;
+      background-color: #ffffff;
+      text-align: center;
+      padding: 75px 20px;
+      margin: 25px 0;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 42px;
+      font-weight: bold;
+      color: #fff8e7;
+      text-shadow:
+        0 0 5px #fff,
+        0 0 10px #ffd27d,
+        0 0 18px #ff9900,
+        0 0 28px #e65c00,
+        2px 2px 6px rgba(180, 70, 0, 0.85);
     }
   </style>
 </head>
 <body>
   <p class="ueh">Đại học UEH</p>
   <p class="cnttd">Khoa CNTTD</p>
-  <p class="bit-ueh">BIT-UEH</p>
+  <div class="bit-ueh">BIT-UEH</div>
 </body>
 </html>
