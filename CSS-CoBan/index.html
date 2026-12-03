@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lab 04: Introduction to CSS - Portfolio</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f4f6f9;
+      color: #1f2937;
+      line-height: 1.6;
+      padding: 2rem 1rem;
+    }
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    header {
+      background: #213643;
+      color: #fff;
+      padding: 2rem;
+      border-radius: 12px;
+      margin-bottom: 1.5rem;
+    }
+    header h1 { font-size: 1.8rem; margin-bottom: 0.4rem; }
+    header p { color: #cbd5e1; font-size: 0.95rem; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 1rem;
+    }
+    .card {
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #213643;
+      background: #e2e8f0;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      margin-bottom: 0.5rem;
+      width: fit-content;
+    }
+    .card h3 { font-size: 1.05rem; margin-bottom: 0.4rem; color: #111827; }
+    .card p { font-size: 0.88rem; color: #4b5563; margin-bottom: 1rem; }
+    .btn {
+      display: inline-block;
+      text-align: center;
+      text-decoration: none;
+      background: #213643;
+      color: #fff;
+      padding: 0.5rem 0.9rem;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+    .btn:hover { background: #334e5e; }
+    footer {
+      text-align: center;
+      margin-top: 2rem;
+      font-size: 0.85rem;
+      color: #6b7280;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Lab 04: Introduction to CSS</h1>
+      <p>Tổng hợp 13 bài thực hành CSS cơ bản (Selectors, Cascade, Box Model, Background, Typography)</p>
+    </header>
+
+    <div class="grid">
+      <div class="card">
+        <div>
+          <span class="badge">Exercise 4.1</span>
+          <h3>Adding Styles (Inline CSS)</h3>
+          <p>Áp dụng thuộc tính style trực tiếp lên thẻ tiêu đề h1.</p>
+        </div>
+        <a class="btn" href="lab04/lab04-exercise01.html" target="_blank">Xem kết quả</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <span class="badge">Exercise 4.2</span>
+          <h3>Embedded Style Sheets</h3>
+          <p>Sử dụng thẻ &lt;style&gt; trong &lt;head&gt; và quy tắc ghi đè Cascade.</p>
+        </div>
+        <a class="btn" href="lab04/lab04-exercise02.html" target="_blank">Xem kết quả</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <span class="badge">Exercise 4.3</span>
+          <h3>External Style Sheets</h3>
+          <p>Tách mã định dạng ra tệp .css riêng biệt và liên kết qua &lt;link&gt;.</p>
+        </div>
+        <a class="btn" href="lab04/lab04-exercise03.html" target="_blank">Xem kết quả</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <span class="badge">Exercise 4.4</span>
+          <h3>Element, Class &amp; ID Selectors</h3>
+          <p>Định dạng phần tử bằng bộ chọn thẻ, class (.first) và id (#reviews).</p>
+        </div>
+        <a class="btn" href="lab04/lab04-exercise04.html" target="_blank">Xem kết quả</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <span class="badge">Exercise 4.5</span>
+          <h3>Attribute Selectors</h3>
+          <p>Lọc phần tử theo thuộc tính [title^="Calgary"].</p>
+        </div>
+        <a class="btn" href="lab04/lab04-exercise05.html" target="_blank">Xem kết quả</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <span class="badge">Exercise 4.6</span>
+          <h3>Pseudo Selectors &amp; Lists</h3>
+          <p>Tạo menu ngang và hiệu ứng liên kết :link, :visited, :hover.</p>
+        </div>
+        <a class="btn" href="lab04/lab04-exercise06.html" target="_blank">Xem kết quả</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <span class="badge">Exercise 4.7</span>
+          <h3>Contextual Selectors</h3>
+          <p>Chọn phần tử theo quan hệ phân cấp và anh em liền kề (h3~p).</p>
+        </div>
+        <a class="btn" href="lab04/lab04-exercise07.html" target="_blank">Xem kết quả</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <span class="badge">Exercise 4.8</span>
+          <h3>CSS Cascade</h3>
+          <p>Kiểm chứng thứ tự ưu tiên giữa Element, Class và ID selector.</p>
+        </div>
+        <a class="btn" href="lab04/lab04-exercise08.html" target="_blank">Xem kết quả</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <span class="badge">Exercise 4.9</span>
+          <h3>Borders, Margins &amp; Padding</h3>
+          <p>Thiết lập CSS Reset và hộp Box Model cho thẻ figure.</p>
+        </div>
+        <a class="btn" href="lab04/lab04-exercise09.html" target="_blank">Xem kết quả</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <span class="badge">Exercise 4.10</span>
+          <h3>Background Style &amp; Sprites</h3>
+          <p>Tạo khung bo góc và cắt icon từ CSS Sprite (background-position).</p>
+        </div>
+        <a class="btn" href="lab04/lab04-exercise10.html" target="_blank">Xem kết quả</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <span class="badge">Exercise 4.11</span>
+          <h3>CSS Font Sizes</h3>
+          <p>Thiết lập kích thước chữ chuẩn với đơn vị tương đối rem và px.</p>
+        </div>
+        <a class="btn" href="lab04/lab04-exercise11.html" target="_blank">Xem kết quả</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <span class="badge">Exercise 4.12</span>
+          <h3>Google Web Fonts</h3>
+          <p>Nhúng và áp dụng phông chữ Lobster và Lato từ Google Fonts.</p>
+        </div>
+        <a class="btn" href="lab04/lab04-exercise12.html" target="_blank">Xem kết quả</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <span class="badge">Exercise 4.13</span>
+          <h3>CSS Paragraphs &amp; Text Shadow</h3>
+          <p>Căn lề, thụt đầu dòng, giãn dòng, khoảng cách chữ và đổ bóng.</p>
+        </div>
+        <a class="btn" href="lab04/lab04-exercise13.html" target="_blank">Xem kết quả</a>
+      </div>
+    </div>
+
+    <footer>
+      <p>Bài tập cá nhân CSS Cơ Bản — Phát triển Thương mại Điện tử (UEH)</p>
+    </footer>
+  </div>
+</body>
+</html>
