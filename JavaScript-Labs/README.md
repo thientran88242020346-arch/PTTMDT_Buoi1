@@ -5,8 +5,8 @@ Thư mục lưu trữ toàn bộ bài tập thực hành cá nhân Chương 4 (L
 ## Thông tin sinh viên
 - **Họ và tên:** Trần Hữu Thiện
 - **MSSV:** `88242020346`
-- **Tên môn học:** `Phát triển ứng dụng TMDT`
-- **Trang chủ Demo (GitHub Pages):** [https://thientran88242020346-arch.github.io/PTTMDT_Buoi1/JavaScript-Labs/](https://thientran88242020346-arch.github.io/PTTMDT_Buoi1/JavaScript-Labs/)
+- **Tên học phần:** `Phát triển ứng dụng TMĐT`
+- **Trang chủ Demo (GitHub Pages):** https://thientran88242020346-arch.github.io/PTTMDT_Buoi1/JavaScript-Labs/
 
 ---
 
