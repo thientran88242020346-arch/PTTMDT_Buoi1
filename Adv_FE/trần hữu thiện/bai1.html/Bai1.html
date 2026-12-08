@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UEH-BIT Animation</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"
+    />
+    <style>
+        /* Chỉ áp dụng skew và hover phóng to cho logo BIT đầu tiên để không đè lên transform của Animate.css */
+        .logo-bit {
+            transform: skew(-20deg);
+            width: 100px;
+            transition: width 2s ease 1s;
+        }
+        .logo-bit:hover {
+            width: 200px;
+        }
+
+        div.at-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 40vh;
+        }
+
+        div.at-item {
+            color: #3079ed;
+            font-weight: bold;
+            font-size: 6em;
+            font-family: Georgia, serif;
+            animation: text-shadow-multicolor 2s ease 0s infinite alternate;
+        }
+
+        @keyframes text-shadow-multicolor {
+            0% {
+                text-shadow: 0 0px 0px #000;
+            }
+            100% {
+                text-shadow:
+                    0 -2px 0px #000,
+                    0 -4px 0px #f00,
+                    0 -6px 0px #ff0,
+                    0 -8px 0px #0f0,
+                    0 -10px 0px #0ff,
+                    0 -12px 0px #00f;
+            }
+        }
+    </style>
+</head>
+<body>
+    <figure>
+        <img class="logo-bit" src="https://ueh.edu.vn/schools/college/images/logo/bit-header-logo.png" alt="Logo BIT UEH">
+        <figcaption>BIT</figcaption>
+    </figure>
+
+    <div class="at-container">
+        <div class="at-item">UEH-BIT</div>
+    </div>
+
+    <figure>
+        <img class="animate__animated animate__zoomOutUp animate__infinite" width="200" src="https://www.ueh.edu.vn/images/logo-header.png" alt="Logo UEH">
+        <figcaption>UEH</figcaption>
+    </figure>
+</body>
+</html>
