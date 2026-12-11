@@ -1,0 +1,43 @@
+@model IEnumerable<_88242020346_TranHuuThien.Models.Movie>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>88242020346 - Trần Hữu Thiện</h2>
+    <a asp-action="Create" class="btn btn-outline-success">+ Thêm phim mới</a>
+</div>
+
+<form asp-action="Index" method="get" class="row g-2 mb-4">
+    <div class="col-md-4">
+        <input type="text" name="searchString" value="@ViewData["CurrentFilter"]" class="form-control" placeholder="Nhập tên phim cần tìm..." />
+    </div>
+    <div class="col-md-3">
+        <select name="genreId" class="form-select" asp-items="ViewBag.Genres">
+            <option value="">-- Tất cả thể loại --</option>
+        </select>
+    </div>
+    <div class="col-md-3">
+        <button type="submit" class="btn btn-primary">Tìm kiếm</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Xóa lọc</a>
+    </div>
+</form>
+
+<div class="container">
+    <div class="row grid-demo">
+        @foreach (var item in Model)
+        {
+            <div class="col-md-4 mb-4">
+                <img src="@item.PicturePath" style="width: 200px;" />
+                <p>@Html.DisplayNameFor(model => model.Title): @Html.DisplayFor(modelItem => item.Title)</p>
+                <p>@Html.DisplayNameFor(model => model.Rated): @Html.DisplayFor(modelItem => item.Rated)</p>
+                <p>@Html.DisplayNameFor(model => model.Price): @Html.DisplayFor(modelItem => item.Price)</p>
+                <p>@Html.DisplayNameFor(model => model.Summary): @Html.DisplayFor(modelItem => item.Summary)</p>
+                <p>@Html.DisplayNameFor(model => model.ReleaseDate): @item.ReleaseDate.ToString("dd/MM/yyyy")</p>
+                <p>@Html.DisplayNameFor(model => model.Genre): @Html.DisplayFor(modelItem => item.GenreObj.Name)</p>
+                <a class="btn btn-primary" asp-action="AddToCart" asp-route-id="@item.ID">Mua</a>
+            </div>
+        }
+    </div>
+</div>

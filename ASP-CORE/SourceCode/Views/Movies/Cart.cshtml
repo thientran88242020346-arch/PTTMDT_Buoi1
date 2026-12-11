@@ -1,0 +1,65 @@
+@model List<_88242020346_TranHuuThien.Models.CartItem>
+
+@{
+    ViewData["Title"] = "Giỏ hàng";
+    decimal grandTotal = Model.Sum(x => x.Total);
+}
+
+<h2>Giỏ hàng của bạn</h2>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">
+        Giỏ hàng hiện đang trống.
+    </div>
+    <a asp-action="Index" class="btn btn-primary">Tiếp tục mua hàng</a>
+}
+else
+{
+    <table class="table table-bordered align-middle">
+        <thead>
+            <tr>
+                <th>Hình ảnh</th>
+                <th>Tên phim</th>
+                <th>Đơn giá</th>
+                <th>Số lượng</th>
+                <th>Thành tiền</th>
+                <th>Thao tác</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>
+                        <img src="@item.PicturePath" style="width: 80px;" />
+                    </td>
+                    <td>@item.Title</td>
+                    <td>@item.Price.ToString("N0") VNĐ</td>
+                    <td>
+                        <form asp-action="UpdateCart" method="post" class="d-flex gap-2">
+                            <input type="hidden" name="id" value="@item.MovieId" />
+                            <input type="number" name="quantity" value="@item.Quantity" min="1" class="form-control" style="width: 80px;" />
+                            <button type="submit" class="btn btn-sm btn-outline-primary">Cập nhật</button>
+                        </form>
+                    </td>
+                    <td>@item.Total.ToString("N0") VNĐ</td>
+                    <td>
+                        <a asp-action="RemoveFromCart" asp-route-id="@item.MovieId" class="btn btn-sm btn-danger">Xóa</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+        <tfoot>
+            <tr>
+                <td colspan="4" class="text-end fw-bold">Tổng cộng:</td>
+                <td colspan="2" class="fw-bold text-danger">@grandTotal.ToString("N0") VNĐ</td>
+            </tr>
+        </tfoot>
+    </table>
+
+    <div class="d-flex justify-content-between">
+        <a asp-action="Index" class="btn btn-secondary">Tiếp tục mua hàng</a>
+        <a asp-controller="Orders" asp-action="Checkout" class="btn btn-success">Thanh toán</a>
+    </div>
+}
