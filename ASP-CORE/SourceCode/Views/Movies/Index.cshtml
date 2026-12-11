@@ -1,43 +1,91 @@
 @model IEnumerable<_88242020346_TranHuuThien.Models.Movie>
 
 @{
-    ViewData["Title"] = "Index";
+    ViewData["Title"] = "Phim Đang Chiếu";
+    int rank = 0;
+    var movies = Model ?? Enumerable.Empty<_88242020346_TranHuuThien.Models.Movie>();
+    var genreItems = (ViewData["genreId"] as IEnumerable<SelectListItem>)
+                  ?? (ViewData["GenreId"] as IEnumerable<SelectListItem>)
+                  ?? (ViewData["GenreID"] as IEnumerable<SelectListItem>)
+                  ?? (ViewData["Genres"] as IEnumerable<SelectListItem>);
+    var currentSearch = Context?.Request?.Query["searchString"].ToString() ?? "";
 }
 
-<div class="d-flex justify-content-between align-items-center mb-3">
-    <h2>88242020346 - Trần Hữu Thiện</h2>
-    <a asp-action="Create" class="btn btn-outline-success">+ Thêm phim mới</a>
+<div class="mb-2 text-muted" style="font-size: 0.85rem;">
+    🏠 &rsaquo; Phim &rsaquo; <strong class="text-dark text-decoration-underline">Phim Đang Chiếu</strong>
 </div>
 
-<form asp-action="Index" method="get" class="row g-2 mb-4">
-    <div class="col-md-4">
-        <input type="text" name="searchString" value="@ViewData["CurrentFilter"]" class="form-control" placeholder="Nhập tên phim cần tìm..." />
-    </div>
-    <div class="col-md-3">
-        <select name="genreId" class="form-select" asp-items="ViewBag.Genres">
-            <option value="">-- Tất cả thể loại --</option>
-        </select>
-    </div>
-    <div class="col-md-3">
-        <button type="submit" class="btn btn-primary">Tìm kiếm</button>
-        <a asp-action="Index" class="btn btn-outline-secondary">Xóa lọc</a>
+<div class="cgv-section-header">
+    <h1 class="cgv-section-title">Phim Đang Chiếu</h1>
+    <span class="cgv-section-sub">PHIM SẮP CHIẾU</span>
+</div>
+
+<form asp-controller="Movies" asp-action="Index" method="get" class="cgv-filter-box">
+    <div class="row g-2 align-items-center">
+        <div class="col-md-5">
+            <input type="text" name="searchString" value="@currentSearch"
+                   class="form-control" placeholder="Nhập tên phim cần tìm..." />
+        </div>
+        <div class="col-md-4">
+            @if (genreItems != null)
+            {
+                @Html.DropDownList("genreId", genreItems, "-- Tất cả thể loại --", new { @class = "form-select" })
+            }
+            else
+            {
+                <select name="genreId" class="form-select">
+                    <option value="">-- Tất cả thể loại --</option>
+                </select>
+            }
+        </div>
+        <div class="col-md-3 d-flex gap-2">
+            <button type="submit" class="btn btn-danger fw-bold flex-grow-1">Tìm kiếm</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Xóa lọc</a>
+        </div>
     </div>
 </form>
 
-<div class="container">
-    <div class="row grid-demo">
-        @foreach (var item in Model)
-        {
-            <div class="col-md-4 mb-4">
-                <img src="@item.PicturePath" style="width: 200px;" />
-                <p>@Html.DisplayNameFor(model => model.Title): @Html.DisplayFor(modelItem => item.Title)</p>
-                <p>@Html.DisplayNameFor(model => model.Rated): @Html.DisplayFor(modelItem => item.Rated)</p>
-                <p>@Html.DisplayNameFor(model => model.Price): @Html.DisplayFor(modelItem => item.Price)</p>
-                <p>@Html.DisplayNameFor(model => model.Summary): @Html.DisplayFor(modelItem => item.Summary)</p>
-                <p>@Html.DisplayNameFor(model => model.ReleaseDate): @item.ReleaseDate.ToString("dd/MM/yyyy")</p>
-                <p>@Html.DisplayNameFor(model => model.Genre): @Html.DisplayFor(modelItem => item.GenreObj.Name)</p>
-                <a class="btn btn-primary" asp-action="AddToCart" asp-route-id="@item.ID">Mua</a>
+<div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
+    @foreach (var item in movies)
+    {
+        rank++;
+        var ageClass = item.Rated >= 5 ? "badge-t18" : (item.Rated == 4 ? "badge-t16" : "badge-t13");
+        var ageText = item.Rated >= 5 ? "T18" : (item.Rated == 4 ? "T16" : "T13");
+        var imgSrc = string.IsNullOrEmpty(item.PicturePath) ? "/images/no-image.jpg" : item.PicturePath;
+        var genreText = item.GenreObj?.Name ?? Convert.ToString(item.Genre) ?? "Phim chiếu rạp";
+
+        <div class="col">
+            <div class="cgv-movie-card">
+                <div class="cgv-poster-wrap">
+                    <a asp-action="Details" asp-route-id="@item.ID">
+                        <img src="@imgSrc" alt="@item.Title" class="cgv-poster-img" />
+                    </a>
+                    <span class="cgv-age-badge @ageClass">@ageText</span>
+                    @if (rank <= 3)
+                    {
+                        <span class="cgv-rank-badge rank-@rank">@rank</span>
+                    }
+                </div>
+
+                <h2 class="cgv-movie-title">@item.Title</h2>
+                <div class="cgv-movie-meta">
+                    <div><strong>Thể loại:</strong> @genreText</div>
+                    <div><strong>Giá vé:</strong> <span class="text-danger fw-bold">@item.Price.ToString("#,##0") đ</span></div>
+                    <div><strong>Xếp hạng:</strong> @item.Rated / 5 ⭐</div>
+                    <div><strong>Khởi chiếu:</strong> @item.ReleaseDate.ToString("dd-MM-yyyy")</div>
+                </div>
+
+                <div class="mt-auto">
+                    <a asp-controller="Cart" asp-action="AddToCart" asp-route-id="@item.ID" class="cgv-btn-buy">
+                        🎟️ MUA VÉ
+                    </a>
+                    <div class="cgv-crud-links">
+                        <a asp-action="Edit" asp-route-id="@item.ID">Sửa</a> |
+                        <a asp-action="Details" asp-route-id="@item.ID">Chi tiết</a> |
+                        <a asp-action="Delete" asp-route-id="@item.ID" class="text-danger">Xóa</a>
+                    </div>
+                </div>
             </div>
-        }
-    </div>
+        </div>
+    }
 </div>

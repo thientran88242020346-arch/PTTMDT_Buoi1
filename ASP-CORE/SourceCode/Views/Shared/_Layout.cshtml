@@ -1,54 +1,230 @@
 ﻿<!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - _88242020346_TranHuuThien</title>
-    <script type="importmap"></script>
+    <title>@ViewData["Title"] - 88242020346 Trần Hữu Thiện</title>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/_88242020346_TranHuuThien.styles.css" asp-append-version="true" />
+    <style>
+        body {
+            background-color: #fdfcf0 !important;
+            color: #222222;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+        .cgv-top-bar {
+            background-color: #fdfcf0;
+            font-size: 0.82rem;
+            font-weight: 600;
+            padding: 6px 0;
+            border-bottom: 1px solid #e6e2d3;
+        }
+        .cgv-top-bar a, .cgv-top-bar button {
+            color: #444 !important;
+            text-decoration: none;
+            margin-left: 14px;
+            font-size: 0.82rem;
+        }
+        .cgv-top-bar a:hover { color: #e71a0f !important; }
+        .cgv-header {
+            background: linear-gradient(180deg, #fcf9e8 0%, #f7f1d5 100%);
+            border-top: 4px dashed #e71a0f;
+            border-bottom: 4px dashed #e71a0f;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+            padding: 12px 0;
+        }
+        .cgv-brand {
+            color: #e71a0f !important;
+            font-weight: 900;
+            font-size: 2rem;
+            letter-spacing: -1px;
+            line-height: 1;
+            text-decoration: none !important;
+        }
+        .cgv-brand small {
+            display: block;
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: #333;
+            letter-spacing: 0.5px;
+        }
+        .cgv-nav-link {
+            color: #222 !important;
+            font-weight: 800;
+            font-size: 0.92rem;
+            text-transform: uppercase;
+            padding: 8px 14px !important;
+            text-decoration: none;
+        }
+        .cgv-nav-link:hover { color: #e71a0f !important; }
+        .cgv-section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            border-bottom: 3px solid #222;
+            padding-bottom: 8px;
+            margin-bottom: 24px;
+        }
+        .cgv-section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #222;
+            margin: 0;
+        }
+        .cgv-section-sub {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #666;
+            text-transform: uppercase;
+        }
+        .cgv-filter-box {
+            background-color: #f6f2df;
+            border: 1px solid #dfd8be;
+            border-radius: 6px;
+            padding: 14px 16px;
+            margin-bottom: 24px;
+        }
+        .cgv-movie-card {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            transition: transform 0.2s ease;
+        }
+        .cgv-movie-card:hover { transform: translateY(-4px); }
+        .cgv-poster-wrap {
+            position: relative;
+            border: 4px solid #1a1a1a;
+            background-color: #111;
+            overflow: hidden;
+            aspect-ratio: 2 / 3;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+        }
+        .cgv-poster-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+            display: block;
+        }
+        .cgv-age-badge {
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            padding: 2px 8px;
+            font-weight: 900;
+            font-size: 0.85rem;
+            color: #fff;
+            border-radius: 4px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.4);
+        }
+        .badge-t18 { background-color: #e71a0f; }
+        .badge-t16 { background-color: #f39c12; }
+        .badge-t13 { background-color: #e67e22; }
+        .cgv-rank-badge {
+            position: absolute;
+            top: -2px;
+            right: 8px;
+            width: 34px;
+            height: 40px;
+            color: #fff;
+            font-weight: 900;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-bottom-left-radius: 50%;
+            border-bottom-right-radius: 50%;
+            border: 2px solid #fff;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+        }
+        .rank-1 { background-color: #e71a0f; }
+        .rank-2 { background-color: #d4941a; }
+        .rank-3 { background-color: #1d6fa5; }
+        .cgv-movie-title {
+            font-size: 1rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: #111;
+            margin-top: 12px;
+            margin-bottom: 6px;
+            line-height: 1.3;
+        }
+        .cgv-movie-meta {
+            font-size: 0.85rem;
+            color: #333;
+            line-height: 1.45;
+            margin-bottom: 12px;
+        }
+        .cgv-btn-buy {
+            background-color: #e71a0f;
+            color: #fff !important;
+            font-weight: 800;
+            font-size: 0.85rem;
+            border: none;
+            border-radius: 4px;
+            padding: 8px 16px;
+            text-transform: uppercase;
+            text-decoration: none !important;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            width: 100%;
+        }
+        .cgv-btn-buy:hover { background-color: #b81209; }
+        .cgv-crud-links {
+            font-size: 0.78rem;
+            margin-top: 6px;
+            text-align: center;
+        }
+        .cgv-crud-links a {
+            color: #666;
+            text-decoration: none;
+            margin: 0 4px;
+        }
+        .cgv-crud-links a:hover { color: #e71a0f; text-decoration: underline; }
+    </style>
 </head>
 <body>
-    <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-            <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Movies" asp-action="Index">_88242020346_TranHuuThien</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Movies" asp-action="Index">Trang chủ</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Genres" asp-action="Index">Thể loại</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Movies" asp-action="Cart">Giỏ hàng</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Orders" asp-action="Index">Đơn hàng</a>
-                        </li>
-                    </ul>
-                    <partial name="_LoginPartial" />
-                </div>
+    <div class="cgv-top-bar">
+        <div class="container d-flex justify-content-between align-items-center flex-wrap">
+            <span class="text-muted">MSSV: <strong>88242020346</strong> – Trần Hữu Thiện</span>
+            <div class="d-flex align-items-center">
+                <a asp-controller="Orders" asp-action="Index">🎟️ VÉ CỦA TÔI</a>
+                <a asp-controller="Cart" asp-action="Index">🛒 GIỎ HÀNG</a>
+                <partial name="_LoginPartial" />
             </div>
-        </nav>
+        </div>
+    </div>
+
+    <header class="cgv-header mb-4">
+        <div class="container d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <a class="cgv-brand" asp-controller="Movies" asp-action="Index">
+                CGV* <small>UEH CINEMA – 88242020346</small>
+            </a>
+            <nav class="d-flex align-items-center flex-wrap">
+                <a class="nav-link cgv-nav-link" asp-controller="Movies" asp-action="Index">PHIM</a>
+                <a class="nav-link cgv-nav-link" asp-controller="Genres" asp-action="Index">THỂ LOẠI</a>
+                <a class="nav-link cgv-nav-link" asp-controller="Cart" asp-action="Index">QUẦY VÉ ONLINE</a>
+                <a class="nav-link cgv-nav-link" asp-controller="Orders" asp-action="Index">ĐƠN ĐẶT VÉ</a>
+            </nav>
+            <a asp-controller="Movies" asp-action="Create" class="btn btn-danger fw-bold btn-sm px-3 py-2">
+                + THÊM PHIM MỚI
+            </a>
+        </div>
     </header>
+
     <div class="container">
-        <main role="main" class="pb-3">
+        <main role="main" class="pb-4">
             @RenderBody()
         </main>
     </div>
 
-    <footer class="border-top footer text-muted">
+    <footer class="border-top py-3 mt-4 text-center text-muted" style="background-color:#f6f2df; font-size:0.88rem;">
         <div class="container">
-            &copy; @DateTime.Now.Year – 88242020346 – Trần Hữu Thiện
+            &copy; 2026 – <strong>88242020346 – Trần Hữu Thiện</strong> | Hệ thống Đặt Vé Xem Phim Trực Tuyến (ASP.NET Core MVC)
         </div>
     </footer>
+
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
