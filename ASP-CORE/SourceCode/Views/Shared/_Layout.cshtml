@@ -190,7 +190,7 @@
             <span class="text-muted">MSSV: <strong>88242020346</strong> – Trần Hữu Thiện</span>
             <div class="d-flex align-items-center">
                 <a asp-controller="Orders" asp-action="Index">🎟️ VÉ CỦA TÔI</a>
-                <a asp-controller="Cart" asp-action="Index">🛒 GIỎ HÀNG</a>
+                <a asp-controller="Movies" asp-action="Cart">🛒 GIỎ HÀNG</a>
                 <partial name="_LoginPartial" />
             </div>
         </div>
@@ -204,7 +204,7 @@
             <nav class="d-flex align-items-center flex-wrap">
                 <a class="nav-link cgv-nav-link" asp-controller="Movies" asp-action="Index">PHIM</a>
                 <a class="nav-link cgv-nav-link" asp-controller="Genres" asp-action="Index">THỂ LOẠI</a>
-                <a class="nav-link cgv-nav-link" asp-controller="Cart" asp-action="Index">QUẦY VÉ ONLINE</a>
+                <a class="nav-link cgv-nav-link" asp-controller="Movies" asp-action="Cart">QUẦY VÉ ONLINE</a>
                 <a class="nav-link cgv-nav-link" asp-controller="Orders" asp-action="Index">ĐƠN ĐẶT VÉ</a>
             </nav>
             <a asp-controller="Movies" asp-action="Create" class="btn btn-danger fw-bold btn-sm px-3 py-2">
