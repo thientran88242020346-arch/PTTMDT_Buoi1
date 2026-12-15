@@ -5,6 +5,7 @@
 - **MSSV:** 88242020346
 - **Học phần:** Phát triển ứng dụng Thương mại điện tử (UEH)
 - **Giảng viên hướng dẫn:** TS. Nguyễn Mạnh Tuấn
+- Link web http://uehptudw88242020346.somee.com
 
 ## 2. Mục tiêu và công nghệ sử dụng
 Xây dựng ứng dụng Web thương mại điện tử bán vé xem phim trực tuyến theo mô hình MVC với đầy đủ quy trình từ quản lý danh mục, giỏ hàng đến đặt hàng và lưu trữ dữ liệu trên SQL Server.
