@@ -1,0 +1,18 @@
+body { font-family: Arial, sans-serif; padding: 30px; }
+h1 { color: #0a3d62; }
+.btn-transition {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 14px 32px;
+  background-color: #1565c0;
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: bold;
+  border-radius: 6px;
+  transition: background-color 0.4s ease, transform 0.4s ease, border-radius 0.4s ease;
+}
+.btn-transition:hover {
+  background-color: #e76f51;
+  transform: scale(1.15);
+  border-radius: 28px;
+}

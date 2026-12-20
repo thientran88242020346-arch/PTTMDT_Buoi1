@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exercise 7.19 - Using Bootstrap</title>
+  <link rel="stylesheet" href="bootstrap/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="bootstrap/css/bootstrap-theme.min.css" />
+</head>
+<body>
+  <nav class="navbar navbar-inverse navbar-static-top">
+    <div class="container">
+      <div class="navbar-header">
+        <a class="navbar-brand" href="#">Share Your Travels</a>
+      </div>
+      <ul class="nav navbar-nav">
+        <li class="active"><a href="#">Home</a></li>
+        <li><a href="#">Destinations</a></li>
+        <li><a href="#">Gallery</a></li>
+        <li><a href="../index.html">Back to Portfolio</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="jumbotron">
+      <h1>Explore World Landmarks</h1>
+      <p>Exercise 7.19 ứng dụng Bootstrap 3 Grid System, Navbar, Jumbotron, Panel, List Group, Buttons và Nested Columns.</p>
+      <p><a class="btn btn-primary btn-lg" href="#" role="button">Learn more &raquo;</a></p>
+    </div>
+
+    <div class="row">
+      <aside class="col-md-3">
+        <div class="panel panel-primary">
+          <div class="panel-heading">
+            <h3 class="panel-title">Continents</h3>
+          </div>
+          <ul class="list-group">
+            <li class="list-group-item">Europe <span class="badge">12</span></li>
+            <li class="list-group-item">Asia <span class="badge">8</span></li>
+            <li class="list-group-item">North America <span class="badge">6</span></li>
+            <li class="list-group-item">Oceania <span class="badge">4</span></li>
+          </ul>
+        </div>
+      </aside>
+
+      <main class="col-md-9">
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <h3 class="panel-title">Featured Destinations (Nested Columns)</h3>
+          </div>
+          <div class="panel-body">
+            <div class="row">
+              <div class="col-sm-4">
+                <div class="thumbnail">
+                  <img src="images/828.jpg" alt="British Museum" class="img-responsive" />
+                  <div class="caption">
+                    <h4>British Museum</h4>
+                    <p>London, UK</p>
+                    <p>
+                      <a href="#" class="btn btn-primary btn-sm">View</a>
+                      <a href="#" class="btn btn-default btn-sm">Save</a>
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-4">
+                <div class="thumbnail">
+                  <img src="images/tiny/700.jpg" alt="Emirates Stadium" class="img-responsive" />
+                  <div class="caption">
+                    <h4>Emirates Stadium</h4>
+                    <p>London, UK</p>
+                    <p>
+                      <a href="#" class="btn btn-success btn-sm">View</a>
+                      <a href="#" class="btn btn-default btn-sm">Save</a>
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-4">
+                <div class="thumbnail">
+                  <img src="images/tiny/537.jpg" alt="Albert Hall" class="img-responsive" />
+                  <div class="caption">
+                    <h4>Royal Albert Hall</h4>
+                    <p>London, UK</p>
+                    <p>
+                      <a href="#" class="btn btn-info btn-sm">View</a>
+                      <a href="#" class="btn btn-default btn-sm">Save</a>
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+</body>
+</html>
